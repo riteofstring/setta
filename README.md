@@ -5,7 +5,7 @@
 
 **Six years of experiments in how we work with code, data and AI.**
 
-Setta began in 2020 by generating UIs from Python functions and classes. Over six
+Setta began in 2020 by generating UIs for Python functions and classes. Over six
 years those controls spread onto a canvas, ran experiments, turned live Python programs
 into interactive tools and eventually shared a project with files, tools and AI agents.
 
@@ -23,15 +23,15 @@ source behind them. Today it ships a React workspace library.
 
 ## Timeline
 
-| When          | Chapter                                                                              |
-| ------------- | ------------------------------------------------------------------------------------ |
-| 2020–2021     | [Setta generated UIs from Python functions.](https://setta.dev/#chapter-1)           |
-| 2022–2023     | [You could arrange those controls on a canvas.](https://setta.dev/#chapter-2)        |
-| 2023–2024     | [Runs gained logs, charts and sweeps.](https://setta.dev/#chapter-3)                 |
-| 2024–2025     | [Python programs became interactive tools.](https://setta.dev/#chapter-4)            |
-| 2025–May 2026 | [The whole project moved in, including AI assistants.](https://setta.dev/#chapter-5) |
-| Summer 2026   | [Agent work took two detours.](https://setta.dev/#chapter-6)                         |
-| Aug–Nov 2026  | [The core got smaller and easier to reuse.](https://setta.dev/#chapter-7)            |
+| When          | Chapter                                                                               |
+| ------------- | ------------------------------------------------------------------------------------- |
+| 2020–2021     | [Setta generated UIs for Python functions and classes.](https://setta.dev/#chapter-1) |
+| 2022–2023     | [You could arrange those controls on a canvas.](https://setta.dev/#chapter-2)         |
+| 2023–2024     | [Runs gained logs, charts and sweeps.](https://setta.dev/#chapter-3)                  |
+| 2024–2025     | [Python programs became interactive tools.](https://setta.dev/#chapter-4)             |
+| 2025–May 2026 | [The whole project moved in, including AI assistants.](https://setta.dev/#chapter-5)  |
+| Summer 2026   | [Agent work took two detours.](https://setta.dev/#chapter-6)                          |
+| Aug–Nov 2026  | [The core got smaller and easier to reuse.](https://setta.dev/#chapter-7)             |
 
 The [history docs](docs/history/README.md) cover the same ground in depth, with sources:
 every feature by date, the technology behind each period, screenshots and the original videos.
