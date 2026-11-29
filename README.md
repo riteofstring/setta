@@ -25,8 +25,8 @@ source behind them. Today it ships a React workspace library.
 
 | When          | Chapter                                                                              |
 | ------------- | ------------------------------------------------------------------------------------ |
-| 2020–2021     | [A Python function became a form.](https://setta.dev/#chapter-1)                     |
-| 2022–2023     | [The form spread out onto a canvas.](https://setta.dev/#chapter-2)                   |
+| 2020–2021     | [Setta generated UIs from Python functions.](https://setta.dev/#chapter-1)           |
+| 2022–2023     | [You could arrange those controls on a canvas.](https://setta.dev/#chapter-2)        |
 | 2023–2024     | [Runs gained logs, charts and sweeps.](https://setta.dev/#chapter-3)                 |
 | 2024–2025     | [The program stayed alive.](https://setta.dev/#chapter-4)                            |
 | 2025–May 2026 | [The whole project moved in, including AI assistants.](https://setta.dev/#chapter-5) |
