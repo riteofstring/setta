@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) / History
 
-Setta grew from generated Python forms into a spatial workspace, an experiment
+Setta grew from generated interfaces for Python functions and classes into a spatial workspace, an experiment
 environment and a programmable workbench with AI agents. This guide follows what
 each change made possible, how the interfaces and architecture evolved, and which
 ideas became reusable library features.
