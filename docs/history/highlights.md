@@ -21,7 +21,7 @@ identifies their source checkpoints and demonstration data.
 - [Put images, mathematics and code on the same canvas](#put-images-mathematics-and-code-on-the-same-canvas)
 - [Keep visual configuration connected to text](#keep-visual-configuration-connected-to-text)
 - [Draw a sketch, explore several AI images](#draw-a-sketch-explore-several-ai-images)
-- [Let ordinary code grow its own controls](#let-ordinary-code-grow-its-own-controls)
+- [Generate and update controls as you edit Python](#generate-and-update-controls-as-you-edit-python)
 - [Make AI part of the project](#make-ai-part-of-the-project)
 - [Keep the evidence and the next decision together](#keep-the-evidence-and-the-next-decision-together)
 - [Make agent work and its context visible](#make-agent-work-and-its-context-visible)
@@ -134,7 +134,7 @@ instructions, screenshots and demonstration links._
 [Stream Diffusion](https://github.com/riteofstring/setta/commit/003797b855c46b8c1a919eb25148f862783e0e17) ·
 [Iterative outpainting](https://github.com/riteofstring/setta/commit/cf29035ce23c8c986ce872b207c9d08d9b029e49)
 
-## Let ordinary code grow its own controls
+## Generate and update controls as you edit Python
 
 **2025–2026 · Setta.** Generated state classes, listeners and bound source files connected
 controls to Python. Watch Code took another step: a new top-level function, async function
