@@ -16,7 +16,7 @@ source behind them. Today it ships a React workspace library.
 **[How it worked](https://setta.dev/how-it-worked/)** · **[Audio demo](https://setta.dev/demo/)**
 
 <p align="center">
-  <a href="https://setta.dev/features/#f-historical-python-integrations"><img src="images/history/stream-diffusion.gif" width="560" alt="StreamDiffusion: red paint drawn over a photo of a dog turns the guitars red in three generated images."></a>
+  <a href="https://setta.dev/features/#f-drawing-and-image-artifacts"><img src="images/history/stream-diffusion.gif" width="560" alt="StreamDiffusion: red paint drawn over a photo of a dog turns the guitars red in three generated images."></a>
 </p>
 
 <p align="center"><em>StreamDiffusion in 2025: paint on the input and every generated image follows.</em></p>
