@@ -5,6 +5,10 @@ import { getReactFlowStore } from "../store.js";
 import type { WorkspaceInteractionOptions } from "../options.js";
 import { clamp, isMacOs } from "../utils.js";
 import {
+  nextViewportPromotion,
+  type ViewportPromotion,
+} from "../viewportPromotion.js";
+import {
   isPinchZoomWheelEvent,
   isWorkspaceWindowOverlayWheelEvent,
   resolvePanOnScrollDelta,
@@ -42,6 +46,7 @@ type WheelInteractionRefs = {
   isViewportMoving: { current: boolean };
   isWheelZooming: { current: boolean };
   panScrollTimeout: { current: ReturnType<typeof setTimeout> | undefined };
+  promotion: { current: ViewportPromotion | null };
   wheelZoomTimeout: { current: ReturnType<typeof setTimeout> | undefined };
 };
 
@@ -55,7 +60,10 @@ function markViewportInteractionActive(
   active: boolean,
 ): void {
   const canvas = getReactFlowStore(host).getState().domNode;
-  if (!canvas) {
+  if (
+    !canvas ||
+    canvas.hasAttribute(VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE) === active
+  ) {
     return;
   }
   if (active) {
@@ -194,23 +202,39 @@ export function useWorkspaceXyflowWheelBehavior({
     isViewportMoving: { current: false },
     isWheelZooming: { current: false },
     panScrollTimeout: { current: undefined },
+    promotion: { current: null },
     wheelZoomTimeout: { current: undefined },
   });
 
   latestRef.current = { options, setViewport };
 
-  const syncViewportInteractionActive = useCallback(() => {
-    const interaction = interactionRefs.current;
-    const active =
-      interaction.isPanScrolling.current ||
-      interaction.isViewportMoving.current ||
-      interaction.isWheelZooming.current;
-    markViewportInteractionActive(host, active);
-    const reactFlowStore = getReactFlowStore(host);
-    if (reactFlowStore.getState().viewportInteractionActive !== active) {
-      reactFlowStore.setState({ viewportInteractionActive: active });
-    }
-  }, [host]);
+  const syncViewportInteractionActive = useCallback(
+    (
+      zoom = (
+        getWorkspaceXyflowRuntime(host).getViewport() ?? viewportRef.current
+      ).zoom,
+    ) => {
+      const interaction = interactionRefs.current;
+      const active =
+        interaction.isPanScrolling.current ||
+        interaction.isViewportMoving.current ||
+        interaction.isWheelZooming.current;
+      interaction.promotion.current = nextViewportPromotion(
+        interaction.promotion.current,
+        active,
+        zoom,
+      );
+      markViewportInteractionActive(
+        host,
+        interaction.promotion.current?.held ?? false,
+      );
+      const reactFlowStore = getReactFlowStore(host);
+      if (reactFlowStore.getState().viewportInteractionActive !== active) {
+        reactFlowStore.setState({ viewportInteractionActive: active });
+      }
+    },
+    [host],
+  );
 
   const onViewportMoveStart = useCallback(
     (event: MouseEvent | TouchEvent | null) => {
@@ -246,6 +270,7 @@ export function useWorkspaceXyflowWheelBehavior({
       interaction.isWheelZooming.current = false;
       clearTimeout(interaction.panScrollTimeout.current);
       clearTimeout(interaction.wheelZoomTimeout.current);
+      interaction.promotion.current = null;
       markViewportInteractionActive(host, false);
       getReactFlowStore(host).setState({
         isPanScrolling: false,
@@ -315,6 +340,7 @@ export function useWorkspaceXyflowWheelBehavior({
           viewport: currentViewport,
         }),
       );
+      syncViewportInteractionActive(nextZoom);
     };
     const runWheelZoom = (event: WheelEvent): void => {
       startWheelZoomBurst();
