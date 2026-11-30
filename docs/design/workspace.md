@@ -187,11 +187,14 @@ viewport, so cables never paint over them.
 
 Viewport compositor promotion targets explicit section shells so it cannot replace a port's
 centering transform while panning. Promotion lets a gesture move and scale already-drawn sections
-without redrawing them, which also holds their drawn scale for the whole gesture. That is cheap
-while panning or zooming in, but a gesture that zooms far out would have to draw every newly
-revealed section at the larger starting scale, which exhausts tile memory and leaves sections blank
-until the gesture ends. Promotion is therefore released for the rest of a gesture once its zoom
-falls below half the zoom it started at, and sections are redrawn at their true scale each frame.
+without redrawing them, which also holds their drawn scale at the zoom where promotion began. That
+is cheap while panning or zooming in, but a gesture that zooms far out would have to draw every
+newly revealed section at the larger starting scale, which exhausts tile memory and leaves sections
+blank until the gesture ends. Promotion is therefore re-anchored each time a gesture's zoom falls
+below half its anchor: the hold is lifted for one painted frame so sections are redrawn at the
+current scale, then restored. Sections stay promoted throughout, so the frames between anchors
+remain compositor-only. Giving up promotion for the rest of the gesture instead kept every frame
+complete but redrew all sections on every frame, including when the same gesture zoomed back in.
 XYFlow mounts no background, controls, minimap, attribution,
 theme, or dependency stylesheet. All projected sections remain mounted, including offscreen
 sections, because editor state, terminal state, measurement, focus, saved-view behavior, and graph

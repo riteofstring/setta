@@ -318,6 +318,11 @@ input.setta-workspace-native-color::-moz-focus-inner {
   isolation: isolate;
 }
 
+.setta-workspace.react-flow[data-viewport-rescaling="true"]
+  [data-workspace-section-shell="true"] {
+  will-change: auto;
+}
+
 .react-flow__nodesselection {
   z-index: 3;
   transform-origin: left top;

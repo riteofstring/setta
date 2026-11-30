@@ -4,10 +4,7 @@ import type { WorkspaceHost } from "../../workspaceHost.js";
 import { getReactFlowStore } from "../store.js";
 import type { WorkspaceInteractionOptions } from "../options.js";
 import { clamp, isMacOs } from "../utils.js";
-import {
-  nextViewportPromotion,
-  type ViewportPromotion,
-} from "../viewportPromotion.js";
+import { nextViewportPromotionZoom } from "../viewportPromotion.js";
 import {
   isPinchZoomWheelEvent,
   isWorkspaceWindowOverlayWheelEvent,
@@ -20,6 +17,7 @@ import { getWorkspaceXyflowRuntime } from "./workspaceXyflowRuntime.js";
 
 const VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE =
   "data-viewport-interaction-active";
+const VIEWPORT_RESCALING_ATTRIBUTE = "data-viewport-rescaling";
 
 type WorkspaceXyflowWheelBehaviorOptions = Pick<
   WorkspaceInteractionOptions,
@@ -46,7 +44,8 @@ type WheelInteractionRefs = {
   isViewportMoving: { current: boolean };
   isWheelZooming: { current: boolean };
   panScrollTimeout: { current: ReturnType<typeof setTimeout> | undefined };
-  promotion: { current: ViewportPromotion | null };
+  promotionZoom: { current: number | null };
+  rescaleFrame: { current: number | undefined };
   wheelZoomTimeout: { current: ReturnType<typeof setTimeout> | undefined };
 };
 
@@ -55,22 +54,20 @@ type WheelBehaviorLatest = {
   setViewport: WorkspaceXyflowViewportSetter;
 };
 
-function markViewportInteractionActive(
+function markViewportAttribute(
   host: WorkspaceHost,
-  active: boolean,
+  attribute: string,
+  present: boolean,
 ): void {
   const canvas = getReactFlowStore(host).getState().domNode;
-  if (
-    !canvas ||
-    canvas.hasAttribute(VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE) === active
-  ) {
+  if (!canvas || canvas.hasAttribute(attribute) === present) {
     return;
   }
-  if (active) {
-    canvas.setAttribute(VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE, "true");
+  if (present) {
+    canvas.setAttribute(attribute, "true");
     return;
   }
-  canvas.removeAttribute(VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE);
+  canvas.removeAttribute(attribute);
 }
 
 function hasEnabledWheelGesture(
@@ -202,11 +199,33 @@ export function useWorkspaceXyflowWheelBehavior({
     isViewportMoving: { current: false },
     isWheelZooming: { current: false },
     panScrollTimeout: { current: undefined },
-    promotion: { current: null },
+    promotionZoom: { current: null },
+    rescaleFrame: { current: undefined },
     wheelZoomTimeout: { current: undefined },
   });
 
   latestRef.current = { options, setViewport };
+
+  const endViewportRescale = useCallback(() => {
+    const interaction = interactionRefs.current;
+    if (interaction.rescaleFrame.current !== undefined) {
+      cancelAnimationFrame(interaction.rescaleFrame.current);
+      interaction.rescaleFrame.current = undefined;
+    }
+    markViewportAttribute(host, VIEWPORT_RESCALING_ATTRIBUTE, false);
+  }, [host]);
+
+  const rescaleViewportPromotion = useCallback(() => {
+    const interaction = interactionRefs.current;
+    endViewportRescale();
+    markViewportAttribute(host, VIEWPORT_RESCALING_ATTRIBUTE, true);
+    interaction.rescaleFrame.current = requestAnimationFrame(() => {
+      interaction.rescaleFrame.current = requestAnimationFrame(() => {
+        interaction.rescaleFrame.current = undefined;
+        markViewportAttribute(host, VIEWPORT_RESCALING_ATTRIBUTE, false);
+      });
+    });
+  }, [endViewportRescale, host]);
 
   const syncViewportInteractionActive = useCallback(
     (
@@ -219,21 +238,25 @@ export function useWorkspaceXyflowWheelBehavior({
         interaction.isPanScrolling.current ||
         interaction.isViewportMoving.current ||
         interaction.isWheelZooming.current;
-      interaction.promotion.current = nextViewportPromotion(
-        interaction.promotion.current,
-        active,
-        zoom,
-      );
-      markViewportInteractionActive(
+      const anchoredZoom = interaction.promotionZoom.current;
+      const nextZoom = nextViewportPromotionZoom(anchoredZoom, active, zoom);
+      interaction.promotionZoom.current = nextZoom;
+      markViewportAttribute(
         host,
-        interaction.promotion.current?.held ?? false,
+        VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE,
+        active,
       );
+      if (nextZoom === null) {
+        endViewportRescale();
+      } else if (anchoredZoom !== null && nextZoom !== anchoredZoom) {
+        rescaleViewportPromotion();
+      }
       const reactFlowStore = getReactFlowStore(host);
       if (reactFlowStore.getState().viewportInteractionActive !== active) {
         reactFlowStore.setState({ viewportInteractionActive: active });
       }
     },
-    [host],
+    [endViewportRescale, host, rescaleViewportPromotion],
   );
 
   const onViewportMoveStart = useCallback(
@@ -270,15 +293,16 @@ export function useWorkspaceXyflowWheelBehavior({
       interaction.isWheelZooming.current = false;
       clearTimeout(interaction.panScrollTimeout.current);
       clearTimeout(interaction.wheelZoomTimeout.current);
-      interaction.promotion.current = null;
-      markViewportInteractionActive(host, false);
+      interaction.promotionZoom.current = null;
+      endViewportRescale();
+      markViewportAttribute(host, VIEWPORT_INTERACTION_ACTIVE_ATTRIBUTE, false);
       getReactFlowStore(host).setState({
         isPanScrolling: false,
         paneDragging: false,
         viewportInteractionActive: false,
       });
     };
-  }, [host]);
+  }, [endViewportRescale, host]);
 
   useEffect(() => {
     if (!renderer) {

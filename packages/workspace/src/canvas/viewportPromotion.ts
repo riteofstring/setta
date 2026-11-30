@@ -1,21 +1,15 @@
-const RELEASE_ZOOM_RATIO = 0.5;
+const REANCHOR_ZOOM_RATIO = 0.5;
 
-export type ViewportPromotion = {
-  held: boolean;
-  zoom: number;
-};
-
-export function nextViewportPromotion(
-  promotion: ViewportPromotion | null,
+export function nextViewportPromotionZoom(
+  anchoredZoom: number | null,
   interactionActive: boolean,
   zoom: number,
-): ViewportPromotion | null {
+): number | null {
   if (!interactionActive) {
     return null;
   }
-  const started = promotion ?? { held: true, zoom };
-  return {
-    held: started.held && zoom >= started.zoom * RELEASE_ZOOM_RATIO,
-    zoom: started.zoom,
-  };
+  if (anchoredZoom === null || zoom < anchoredZoom * REANCHOR_ZOOM_RATIO) {
+    return zoom;
+  }
+  return anchoredZoom;
 }
