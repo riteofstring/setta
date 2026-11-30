@@ -27,7 +27,7 @@ The package belongs to the [riteofstring npm organization](https://www.npmjs.com
 Install it in your React application:
 
 ```sh
-npm install --save-exact @riteofstring/setta@0.1.0 react@19.1.1 react-dom@19.1.1
+npm install --save-exact @riteofstring/setta@0.1.1 react@19.1.1 react-dom@19.1.1
 ```
 
 [Source and local-tarball instructions](https://github.com/riteofstring/setta/blob/main/CONTRIBUTING.md#build-the-package)
