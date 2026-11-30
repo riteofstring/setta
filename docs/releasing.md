@@ -38,17 +38,17 @@ include provenance automatically.
    before pushing. Fix failures and commit the verified candidate before continuing.
 3. Push the candidate to `main` and confirm its **Setta checks** workflow passes.
 4. Create an annotated tag matching the package version and push that tag. For example, when
-   the next version is `0.1.1`:
+   the next version is `0.1.2`:
 
    ```sh
-   git tag -a v0.1.1 -m "Setta 0.1.1"
-   git push origin v0.1.1
+   git tag -a v0.1.2 -m "Setta 0.1.2"
+   git push origin v0.1.2
    ```
 
 5. Watch **Publish to npm** in GitHub Actions. It validates the tag and changelog, installs the
    frozen dependencies without lifecycle scripts, builds, checks dependencies and source,
    runs component and packed-consumer tests, and publishes the verified tarball.
-6. Confirm `npm view @riteofstring/setta@0.1.1 version dist.integrity` and check the npm package page.
+6. Confirm `npm view @riteofstring/setta@0.1.2 version dist.integrity` and check the npm package page.
 
 The workflow also accepts an existing annotated tag through **Run workflow**. Use this to retry
 an unpublished version after resolving an infrastructure or trusted-publisher setup failure.

@@ -52,7 +52,7 @@ their own data, algorithms and persistence. It requires React 19 and an ESM bund
 its APIs are still alpha.
 
 ```sh
-npm install --save-exact @riteofstring/setta@0.1.1 react@19.1.1 react-dom@19.1.1
+npm install --save-exact @riteofstring/setta@0.1.2 react@19.1.1 react-dom@19.1.1
 ```
 
 [![The audio demo: Setta panels and controls around an application-owned audio engine.](images/instrument.png)](https://setta.dev/demo/)

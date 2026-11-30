@@ -5,6 +5,12 @@ Notable changes to Setta will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-11-30
+
+### Fixed
+
+- Browser startup failures include Chrome's diagnostic output.
+
 ## [0.1.1] - 2026-11-30
 
 ### Added
