@@ -105,7 +105,8 @@ export async function waitForHeadlessChrome(
     await delay(50);
   }
   throw new Error(
-    `Headless Chrome did not expose a DevTools port within ${String(timeoutMs)} ms.`,
+    `Headless Chrome did not expose a DevTools port within ${String(timeoutMs)} ms.\n` +
+      `${browser.output.stderr || browser.output.stdout}`,
   );
 }
 
