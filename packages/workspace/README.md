@@ -1199,6 +1199,10 @@ serializable configuration. Scalar controls and labels need no handler registrat
 remain valid through `data` plus `WorkspaceItemList.renderItem`, and missing custom renderers fail
 specifically.
 
+Set `WorkspaceItemList.draggable={false}` to disable parameter drag-and-drop and hide
+the row grips while keeping the value controls editable. It defaults to `true` and
+does not change the workspace's section-editing capabilities.
+
 An item-tree section's parameter filter follows the item-area toolbar mode its kind declares at
 registration: both toolbar-rendering modes present the same compact package-owned filter, while
 `hidden` presents none and leaves that list in its ordinary unfiltered context. The built-in

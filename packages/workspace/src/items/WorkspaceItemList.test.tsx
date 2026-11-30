@@ -371,6 +371,31 @@ describe("WorkspaceItemList", () => {
     ).toMatchObject({ kind: "switch", value: "false" });
   });
 
+  it("can disable row dragging while leaving values editable", async () => {
+    loadTypedSwitchDocument();
+    const props = { topLevelItemIds: ["item-switch"], renderItem: undefined };
+    const handle = '[data-workspace-item-drag-handle="true"]';
+    await mount(props);
+    expect(host.querySelector(handle)).not.toBeNull();
+
+    await mount({ ...props, draggable: false });
+    expect(host.querySelector(handle)).toBeNull();
+    const toggle = getRequiredElement<HTMLButtonElement>(
+      host,
+      '[role="switch"]',
+      "the editable switch",
+    );
+    act(() => toggle.click());
+    expect(
+      testWorkspace.document.getState().sections.panel?.itemTree?.items[
+        "item-switch"
+      ]?.presentation?.control,
+    ).toMatchObject({ kind: "switch", value: "false" });
+
+    await mount({ ...props, draggable: true });
+    expect(host.querySelector(handle)).not.toBeNull();
+  });
+
   it("stages typed-item help from the whole row for the held-Q quick-info surface", async () => {
     loadTypedSwitchDocument("Enable the optional retry path.");
     await mount({ topLevelItemIds: ["item-switch"], renderItem: undefined });

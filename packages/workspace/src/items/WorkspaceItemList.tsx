@@ -44,6 +44,8 @@ export type WorkspaceItemListProps = {
 
   topLevelItemIds: Array<string>;
 
+  draggable?: boolean;
+
   visibleItemIds?: Array<string>;
 
   renderItem?: (context: ItemRowRenderContext) => ReactNode;
@@ -159,6 +161,7 @@ export function WorkspaceItemList({
   sectionId,
   listKey,
   topLevelItemIds,
+  draggable = true,
   visibleItemIds,
   renderItem,
   isGroupItem = defaultIsGroupItem,
@@ -175,7 +178,7 @@ export function WorkspaceItemList({
       topLevelItemIds,
       visibleItemIds,
     });
-  const enabled = canEditStructure && !filterActive;
+  const enabled = draggable && canEditStructure && !filterActive;
   const normalizedItemDiagnostics = useNormalizedItemDiagnostics(
     itemDiagnostics,
     sectionId,

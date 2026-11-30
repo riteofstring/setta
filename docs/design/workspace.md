@@ -227,7 +227,9 @@ activate a free-move session or a drag preview. Nesting, extraction, and sorting
 modifier gestures as ordinary sections. The dedicated grip prevents page panning on touch while
 the control content retains its editing behavior.
 
-Parameter rows expose a grip whenever structure editing is allowed and the list is unfiltered.
+Parameter rows expose a grip when structure editing is allowed, the list is unfiltered,
+and its `draggable` prop is enabled. Applications can disable dragging for an individual
+`WorkspaceItemList` while retaining editable values and workspace-level section operations.
 The same item drag engine handles nesting and reordering from that grip without entering global
 item selection mode or disabling editable controls. Selection mode still enables whole-row and
 multi-item dragging. Source identity checks prevent an ancestor row from capturing a descendant's
