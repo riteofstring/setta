@@ -17,12 +17,18 @@ npm publish ./packages/workspace/setta.tgz --access public --ignore-scripts
 
 In the npm package's **Settings → Trusted publishing**, select **GitHub Actions** and enter:
 
-| Field                | Value          |
-| -------------------- | -------------- |
-| Organization or user | `riteofstring` |
-| Repository           | `setta`        |
-| Workflow filename    | `release.yml`  |
-| Environment          | `npm`          |
+| Field                | Value               |
+| -------------------- | ------------------- |
+| Organization or user | `riteofstring`      |
+| Repository           | `setta`             |
+| Workflow filename    | `release.yml`       |
+| Environment          | `npm`               |
+| Allowed actions      | Allow `npm publish` |
+
+Direct publishing must be enabled; permission to stage a package alone does not authorize this
+workflow's `npm publish` command. A new trusted publisher must complete its first successful
+publication within two days. If it expires before use, replace it with the same settings and
+publish within that window. See npm's [trusted publishing guide](https://docs.npmjs.com/trusted-publishers/).
 
 The GitHub workflow uses the `npm` environment and OIDC; no npm token is stored in GitHub.
 Protect that environment with required reviewers if publication should require a human approval.
