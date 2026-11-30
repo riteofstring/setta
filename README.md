@@ -1,7 +1,7 @@
 ![Setta logo](images/setta-github-light.png#gh-light-mode-only)
 ![Setta logo](images/setta-github-dark.png#gh-dark-mode-only)
 
-# Setta
+# Setta, a retrospective
 
 **Six years of experiments in how we work with code, data and AI.**
 

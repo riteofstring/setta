@@ -1,4 +1,4 @@
-# Setta: chronological feature history, 2020–2026
+# Setta: chronological feature history
 
 [Documentation](../README.md) / [History](README.md)
 

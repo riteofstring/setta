@@ -1,4 +1,4 @@
-# Setta history guide
+# Setta, a retrospective
 
 [Documentation](../README.md) / History
 
