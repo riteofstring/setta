@@ -1107,10 +1107,16 @@ describe("built-in code section body", () => {
     ).generatedRegion;
     await act(async () => {
       view.dispatch({ selection: { anchor: liveRegion.from + 1 } });
+      expect(view.state.selection.main.head).toBe(liveRegion.from);
       expect(startCompletion(view)).toBe(true);
     });
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(requests).toHaveLength(1);
+    await waitForCompletion(view, "active");
+    expect(requests.at(-1)).toMatchObject({
+      cursorOffsetUtf16: liveRegion.from,
+      generatedRegion: liveRegion,
+      text: view.state.doc.toString(),
+      trigger: "explicit",
+    });
   });
 
   it("aborts stale section completion work", async () => {
