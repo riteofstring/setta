@@ -3,7 +3,7 @@
 
 # Setta
 
-**Six years of experiments in how we work with code, data and AI.**
+**Six years of experiments in research workflows, creative tools, and AI collaboration.**
 
 Setta began in 2020 by generating UIs for Python functions and classes. Over six
 years those controls spread onto a canvas, ran experiments, turned live Python programs
